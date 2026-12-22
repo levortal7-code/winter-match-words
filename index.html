@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>מתאימים מילים בחורף</title>
+<meta name="claude:search" content="משחק התאמת מילה למילה בנושא בגדי חורף לתלמידים עם מש״ה, בליווי מבוגר. מוצגת מילה אחת למעלה ובוחרים מבין שתיים או שלוש מילים את הזהה: כובע, כפפות, מגפיים, מטרייה, מעיל, סוודר וצעיף. עיצוב בהיר ורגוע עם הקראה בעברית והגדרות למבוגר, בדומה למשחק מתאימים מילים בחנוכה.">
+<style>
+:root{--bg:#dcebf7;--bg2:#e6f1e2;--top:#fff;--ink:#17365c;--cardink:#17365c;--gold:#f2b632;--line:#9bbbd6;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d2d42;--bg2:#243a32;--top:#2c4260;--ink:#e8f0f8;--line:#5d7fa3}}
+:root[data-theme="dark"]{--bg:#1d2d42;--bg2:#243a32;--top:#2c4260;--ink:#e8f0f8;--line:#5d7fa3}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:manipulation;background:var(--bg);color:var(--ink);font-family:Heebo,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+.scr{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;position:relative}.scr.on{display:flex}
+h1{font-size:clamp(28px,7vmin,64px);margin:0}p{font-size:clamp(22px,5vmin,44px);margin:0}
+.big{font:inherit;font-size:clamp(22px,5vmin,44px);font-weight:700;color:#fff;background:#3b78b8;border:0;border-radius:24px;padding:2.5vmin 6vmin;min-width:min(70vw,60vmin);cursor:pointer}.big.g{background:#4f9a7a}
+.spk{width:clamp(52px,9vmin,72px);height:clamp(52px,9vmin,72px);border-radius:50%;border:3px solid var(--line);background:#fff;font-size:clamp(24px,4.5vmin,36px);cursor:pointer;padding:0}
+#g{padding:0;gap:0;justify-content:flex-start}
+.top{height:34%;width:100%;background:var(--top);border-bottom:6px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4vmin}
+.bot{height:66%;width:100%;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin}
+.lab{font-size:clamp(18px,3.5vmin,30px);opacity:.8}
+#opts{display:flex;gap:3vmin;justify-content:center;transition:opacity .6s;opacity:0}#opts.on{opacity:1}
+.card{background:#fff;color:var(--cardink);border:3px solid #c9dcec;border-radius:26px;box-shadow:0 4px 12px #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vmin;padding:2vmin}
+.tc{width:min(62vw,60dvh);height:auto;min-height:min(30vw,22dvh);padding:2vmin 4vmin}
+.opt{position:relative;width:min(30vw,44dvh);height:min(26vw,28dvh);padding:0;font:inherit;cursor:pointer}.opt::before{content:"";position:absolute;inset:-14%}
+.opt.gone{opacity:0;pointer-events:none;transition:opacity 1.5s}.opt.win{transform:scale(1.1);box-shadow:0 0 30px 10px var(--gold);transition:all .8s}
+#ban{position:absolute;top:36%;left:0;right:0;font-size:clamp(24px,5vmin,44px);font-weight:700;opacity:0;transition:opacity .6s;pointer-events:none}#ban.on{opacity:1}
+.st{position:fixed;top:-6vmin;font-size:4vmin;color:var(--gold);animation:fl 4.5s linear forwards;pointer-events:none;z-index:5}@keyframes fl{to{transform:translateY(112dvh) rotate(90deg)}}
+#gear{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:8px;z-index:20;width:48px;height:48px;border-radius:50%;border:0;background:#ffffffb0;color:#6b88a6;font-size:24px;opacity:.7;cursor:pointer}
+#pn{display:none;position:fixed;z-index:30;top:calc(env(safe-area-inset-top) + 8px);left:8px;width:min(320px,90vw);max-height:90dvh;overflow:auto;background:#fff;color:#17365c;border-radius:16px;box-shadow:0 6px 24px #0004;padding:14px;font-size:17px;text-align:right}#pn.on{display:block}
+#pn .x{position:absolute;top:2px;left:2px;width:48px;height:48px;border:0;background:none;font-size:24px;cursor:pointer;color:#17365c}#pn .r{margin:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#pn button.s{font:inherit;color:#17365c;padding:8px 12px;border-radius:10px;border:1px solid #9bbbd6;background:#f2f8fd;cursor:pointer}#pn small{display:block;color:#456;font-size:13px}#pn select{font:inherit;color:#17365c;max-width:100%;padding:6px;border-radius:8px}
+#hold{position:relative;overflow:hidden;width:100%}#hold::after{content:"";position:absolute;bottom:0;right:0;height:5px;width:0;background:#3b78b8}#hold.h::after{width:100%;transition:width 2s linear}
+#em{width:min(88vw,62dvh)}#fw{display:flex;flex-wrap:wrap;justify-content:center;gap:3vmin}.fi2{width:calc(25% - 3vmin);opacity:0;transform:scale(.8);transition:opacity .8s,transform .8s}.fi2 svg{width:100%;height:auto;display:block}.fi2.on{opacity:1;transform:none;animation:sw 3.2s ease-in-out .8s infinite}@keyframes sw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.w{font-weight:800;line-height:1.15;text-align:center}.opt .w{font-size:clamp(20px,min(5.4vw,6.2dvh),52px)}.tc .w{font-size:clamp(26px,min(8vw,8dvh),72px)}.ow{display:flex;flex-direction:column;align-items:center;gap:1.5vmin}.ow.gone{opacity:0;pointer-events:none;transition:opacity 1.5s}.ow .spk{position:relative;z-index:2;width:clamp(44px,7vmin,60px);height:clamp(44px,7vmin,60px);font-size:22px}
+</style></head><body>
+<button id="gear" aria-label="הגדרות">⚙</button>
+<div id="pn"><button class="x" id="px" aria-label="סגירה">✕</button><b>הגדרות למבוגר</b>
+<div class="r">רמה: <label><input type="radio" name="lv" value="1"> שתי מילים</label><label><input type="radio" name="lv" value="2"> שלוש מילים</label></div>
+<div class="r"><label><input type="checkbox" id="au"> הקראה אוטומטית של המטרה</label></div>
+<div class="r"><label><input type="checkbox" id="an"> כפתורי שמע ליד התשובות</label></div>
+<div class="r"><label><input type="checkbox" id="mu"> השתקה</label></div>
+<div class="r">עוצמה: <input type="range" id="vo" min="0.1" max="1" step="0.1"></div>
+<div class="r">הגיית מגפיים: <select id="bp"></select> <button class="s" id="bt">השמעה</button></div>
+<div class="r"><button class="s" id="tv">בדיקת קול</button></div><small id="sv"></small>
+<div class="r"><button class="s" id="hold">מסך פתיחה (לחיצה ארוכה)</button></div></div>
+<div class="scr on" id="s0"><h1>מתאימים מילים בחורף</h1><button class="big" data-l="1">רמה 1</button><button class="big g" data-l="2">רמה 2</button></div>
+<div class="scr" id="s1"><p>מצאו את המילה הזהה</p><button class="spk" id="si" aria-label="השמעה">🔊</button><button class="big" id="go">המשך</button></div>
+<div class="scr" id="g"><div class="top"><div class="card tc" id="tc"></div><button class="spk" id="ts" aria-label="השמעה">🔊</button></div><div class="bot"><div class="lab">בחרו את הזהה</div><div id="opts"></div></div><div id="ban">בואו ננסה שוב</div></div>
+<div class="scr" id="e"><div id="em"></div><div id="eb" style="display:none;gap:3vmin;flex-direction:column"><button class="big" id="again">שחק שוב</button><button class="big g" id="main">מסך ראשי</button></div></div>
+<script>
+const N={hat:['כובע','כּוֹבַע'],glove:['כפפות','כפפות'],boots:['מגפיים','מַגָּפַיִם'],umbrella:['מטרייה','מִטְרִיָּה'],coat:['מעיל','מְעִיל'],sweater:['סוודר','סְוֶדֶר'],scarf:['צעיף','צָעִיף']};
+const A='stroke="#5a3d0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const A2='stroke="#5a3d0a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"';
+const GL=`<rect x="28" y="14" width="11" height="40" rx="5.5" fill="#f28a1e" ${A2}/><rect x="40" y="8" width="11" height="46" rx="5.5" fill="#f28a1e" ${A2}/><rect x="52" y="12" width="11" height="42" rx="5.5" fill="#f28a1e" ${A2}/><rect x="64" y="22" width="10" height="34" rx="5" fill="#f28a1e" ${A2}/><rect x="14" y="46" width="22" height="12" rx="6" transform="rotate(-28 25 52)" fill="#f28a1e" ${A2}/><rect x="28" y="42" width="46" height="40" rx="10" fill="#f28a1e" ${A2}/><rect x="30" y="44.5" width="42" height="6" fill="#f28a1e"/><rect x="26" y="80" width="50" height="14" rx="4" fill="#fff" ${A2}/>`;
+const BT=`<path d="M30 12H60V52Q60 58 68 61L84 66Q93 69 93 78V86H30Z" fill="#3f9a4a" ${A2}/><rect x="28" y="12" width="34" height="13" rx="4" fill="#fff" ${A2}/><rect x="28" y="84" width="67" height="9" rx="3" fill="#3b2a1a" ${A2}/>`;
+const I={
+hat:()=>`<svg viewBox="0 0 100 100"><path d="M20 66 Q20 24 50 24 Q80 24 80 66Z" fill="#d62828" ${A}/><rect x="15" y="62" width="70" height="20" rx="7" fill="#fff" ${A}/><path d="M30 64V80M42 64V80M54 64V80M66 64V80" stroke="#c9dcec" stroke-width="3"/><circle cx="50" cy="18" r="11" fill="#fff" ${A}/></svg>`,
+glove:()=>`<svg viewBox="0 0 100 100"><g transform="translate(2 22) scale(.62)">${GL}</g><g transform="translate(98 22) scale(-.62 .62)">${GL}</g></svg>`,
+boots:()=>`<svg viewBox="0 0 100 100"><g transform="translate(-8 24) scale(.56)">${BT}</g><g transform="translate(42 24) scale(.56)">${BT}</g></svg>`,
+umbrella:()=>`<svg viewBox="0 0 100 100"><path d="M8 52Q8 14 50 14Q92 14 92 52Q81 44 71 52Q60 44 50 52Q40 44 29 52Q19 44 8 52Z" fill="#2f7fd0" ${A}/><path d="M50 14Q34 20 29 52Q40 44 50 52Z" fill="#f2b632" ${A}/><path d="M50 14Q66 20 71 52Q60 44 50 52Z" fill="#f2b632" ${A}/><path d="M50 52V80Q50 90 41 90Q33 90 33 82" fill="none" stroke="#5a3d0a" stroke-width="6" stroke-linecap="round"/><path d="M50 14V7" stroke="#5a3d0a" stroke-width="4" stroke-linecap="round"/></svg>`,
+coat:()=>`<svg viewBox="0 0 100 100"><path d="M36 8H64L90 24V74L78 76L76 94H24L22 76L10 74V24Z" fill="#7b4fb8" ${A}/><path d="M26 28V76M74 28V76" stroke="#4e2d85" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M36 8L50 40L32 32Z" fill="#4e2d85" ${A}/><path d="M64 8L50 40L68 32Z" fill="#4e2d85" ${A}/><path d="M50 40V94" stroke="#4e2d85" stroke-width="3"/><circle cx="42" cy="54" r="3.5" fill="#fff" ${A}/><circle cx="58" cy="54" r="3.5" fill="#fff" ${A}/><circle cx="42" cy="68" r="3.5" fill="#fff" ${A}/><circle cx="58" cy="68" r="3.5" fill="#fff" ${A}/><circle cx="42" cy="82" r="3.5" fill="#fff" ${A}/><circle cx="58" cy="82" r="3.5" fill="#fff" ${A}/></svg>`,
+sweater:()=>`<svg viewBox="0 0 100 100"><path d="M32 14Q50 26 68 14L92 34L84 62L72 56V86H28V56L16 62L8 34Z" fill="#e8b923" ${A}/><path d="M34 12Q50 30 66 12L62 8Q50 22 38 8Z" fill="#b88a12" ${A}/><rect x="28" y="80" width="44" height="10" rx="3" fill="#b88a12" ${A}/><path d="M28 46L36 38L44 46L52 38L60 46L68 38L72 42" fill="none" stroke="#3b78b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 62L36 54L44 62L52 54L60 62L68 54L72 58" fill="none" stroke="#3b78b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+scarf:()=>`<svg viewBox="0 0 100 100"><path d="M46 56L66 54L72 90L52 92Z" fill="#e63e78" ${A}/><path d="M49 68L69 66M51 80L71 78" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M55 92V98M61 91V97M67 90V96" stroke="#5a3d0a" stroke-width="3" stroke-linecap="round"/><path d="M14 30Q50 56 86 30L90 46Q50 74 10 46Z" fill="#e63e78" ${A}/><path d="M32 41L33 55M50 44L50 59M68 41L67 55" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`};
+const S={};for(const k in N)S[k]=()=>'<span class="w">'+N[k][0]+'</span>';
+const $=i=>document.getElementById(i);let set={lvl:1,auto:true,ans:true,vol:.6,mute:false,bp:0};
+try{Object.assign(set,JSON.parse(localStorage.getItem('mww')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mww',JSON.stringify(set))}catch(e){}};
+const BV=['מַגָּפַיִם','מגפאים','מגפים','מגפיים','מַגָּפַיִים','מגפַיִם','מגפַאים','מגפֵים'];
+const bp=$('bp');BV.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+t;bp.appendChild(o)});
+function setBP(){N.boots[1]=BV[set.bp]||BV[0]}setBP();
+let AC,run=0,paused=false,voice=null,vc=0,err='',keep=[],locked=true;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==id))};
+const wait=ms=>new Promise(r=>{let l=ms;const i=setInterval(()=>{if(!paused&&(l-=100)<=0){clearInterval(i);r()}},100)});
+function note(f,t=0,d=.6,v=.25){if(!AC||set.mute)return;const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v*set.vol,s+.05);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.1)}
+const P=[523,587,659,784,880,1047,1175,1319,1568];
+function stat(){$('sv').textContent='קולות: '+vc+' | קול עברי: '+(voice?voice.name:'אין')+(err?' | שגיאה: '+err:'')}
+function loadV(n){const v=window.speechSynthesis?speechSynthesis.getVoices():[];vc=v.length;voice=v.find(x=>/^(he|iw)/i.test(x.lang))||null;if(!vc&&(n||0)<10)setTimeout(()=>loadV((n||0)+1),500);stat()}
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>loadV();loadV()}
+function say(t,to){return new Promise(res=>{if(set.mute||!window.speechSynthesis)return res();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=.8;u.volume=1;if(voice)u.voice=voice;keep.push(u);let d=0;const f=()=>{if(!d){d=1;res()}};u.onend=f;u.onerror=e=>{err=e.error||'';stat();f()};setTimeout(f,to||3000);
+if(speechSynthesis.speaking){speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),150)}else speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume()})}
+function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='he-IL';speechSynthesis.speak(u)}}
+function stars(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='st';s.textContent='★';s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),6500)}}
+function round(id,my){return new Promise(async res=>{const o=$('opts');o.style.transition='none';o.className='';o.innerHTML='';void o.offsetWidth;o.style.transition='';locked=true;$('ban').classList.remove('on');
+$('tc').innerHTML=S[id]();$('ts').onclick=()=>say(N[id][1]);
+const ops=shuf([id,...shuf(Object.keys(N).filter(k=>k!=id)).slice(0,set.lvl)]);
+ops.forEach(k=>{const w=document.createElement('div');w.className='ow';const b=document.createElement('button');b.className='card opt';b.innerHTML=S[k]();w.appendChild(b);
+if(set.ans){const sp=document.createElement('button');sp.className='spk';sp.setAttribute('aria-label','השמעה');sp.textContent='🔊';sp.onpointerdown=e=>{e.stopPropagation();say(N[k][1])};w.appendChild(sp)}
+b.onpointerdown=async e=>{if(locked)return;if(k==id){locked=true;b.classList.add('win');[0,2,4].forEach((n,i)=>note(P[n],i*.22,.7));stars(12);await wait(3000);res()}else{w.classList.add('gone');$('ban').classList.add('on');say('בּוֹאוּ נְנַסֶּה שׁוּב').then(()=>say(N[id][1]));setTimeout(()=>$('ban').classList.remove('on'),2200)}};o.appendChild(w)});
+if(set.auto){await say(N[id][1],2000);await wait(300)}else await wait(200);if(run!=my)return;o.className='on';locked=false})}
+async function play(){const my=++run;show('g');for(const id of shuf(Object.keys(N))){if(run!=my)return;await round(id,my)}if(run==my)finish(my)}
+async function finish(my){show('e');$('eb').style.display='none';const K=Object.keys(N);$('em').innerHTML='<div id="fw">'+K.map(k=>'<div class="fi2">'+I[k]()+'</div>').join('')+'</div>';const f=[...document.querySelectorAll('.fi2')];
+for(let i=0;i<f.length;i++){await wait(700);if(run!=my)return;f[i].classList.add('on');try{AC&&AC.resume()}catch(e){}note(P[i],0,1,.6)}stars(18);say('כֹּל הַכָּבוֹד!');await wait(2500);if(run==my)$('eb').style.display='flex'}
+function home(){run++;paused=false;$('pn').classList.remove('on');window.speechSynthesis&&speechSynthesis.cancel();show('s0')}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{set.lvl=+b.dataset.l;save();unlock();show('s1')});
+$('si').onclick=()=>say('מִצְאוּ אֶת הַמִּלָּה הַזֵּהָה');$('go').onclick=play;$('again').onclick=play;$('main').onclick=home;
+$('gear').onclick=()=>{paused=true;$('pn').classList.add('on');document.querySelector('input[name=lv][value="'+set.lvl+'"]').checked=true;$('au').checked=set.auto;$('an').checked=set.ans;$('mu').checked=set.mute;$('vo').value=set.vol;$('bp').value=set.bp;stat()};
+const cl=()=>{$('pn').classList.remove('on');paused=false};$('px').onclick=cl;
+document.addEventListener('pointerdown',e=>{if($('pn').classList.contains('on')&&!e.target.closest('#pn,#gear'))cl()});document.addEventListener('keydown',e=>{if(e.key=='Escape')cl()});
+document.querySelectorAll('input[name=lv]').forEach(r=>r.onchange=()=>{set.lvl=+r.value;save()});$('au').onchange=e=>{set.auto=e.target.checked;save()};$('an').onchange=e=>{set.ans=e.target.checked;save()};$('mu').onchange=e=>{set.mute=e.target.checked;save()};$('vo').oninput=e=>{set.vol=+e.target.value;save()};
+bp.onchange=()=>{set.bp=+bp.value;save();setBP();unlock();say(N.boots[1])};$('bt').onclick=()=>{unlock();say(N.boots[1])};
+$('tv').onclick=()=>{unlock();err='';say('שָׁלוֹם, זוֹ בְּדִיקַת קוֹל').then(()=>{$('sv').textContent+=' | ההקראה הסתיימה'})};
+let ht;const hb=$('hold');hb.onpointerdown=()=>{hb.classList.add('h');ht=setTimeout(home,2000)};['pointerup','pointerleave','pointercancel'].forEach(v=>hb.addEventListener(v,()=>{clearTimeout(ht);hb.classList.remove('h')}));
+['gesturestart','gesturechange','gestureend'].forEach(v=>document.addEventListener(v,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+</script></body></html>
